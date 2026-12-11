@@ -17,7 +17,7 @@ export default defineConfig(({ mode }) => {
       port: 5173,
       proxy: {
         '/api/medium/feed': {
-          target: `https://medium.com/feed/@${env.VITE_MEDIUM_USERNAME || env.MEDIUM_USERNAME || 'mnaufalmaulana84'}`,
+          target: `https://medium.com/feed/@${env.VITE_MEDIUM_USERNAME || env.MEDIUM_USERNAME || ''}`,
           changeOrigin: true,
           rewrite: (path) => path.replace(/^\/api\/medium\/feed/, ''),
         },

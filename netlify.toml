@@ -1,0 +1,18 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "MEDIUM_USERNAME,NEXTAUTH_URL,VITE_MEDIUM_USERNAME,VITE_LASTFM_USERNAME,VITE_MUSIC_SOURCE,ANKI_CONNECT_URL,ANKI_TRACKER_TOKEN,EXTAUTH_SECRET,LASTFM_API_KEY,UPSTASH_REDIS_REST_TOKEN,UPSTASH_REDIS_REST_URL"
+  SECRETS_SCAN_OMIT_PATHS = "public/data/**,dist/data/**,.env.example"
+
+[[redirects]]
+  from = "/api/homelab"
+  to = "https://takamatsu.tailb43e01.ts.net/homelab-status"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
